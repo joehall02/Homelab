@@ -1,4 +1,4 @@
-{ config, lib, private, unstable, ... }:
+{ config, lib, unstable, host, ... }:
 
 let
   # Send searches through the VPN.
@@ -22,7 +22,7 @@ in
         # The module's default of 127.0.0.1 would hide it from the LAN and the
         # port mapping
         bind_address = "0.0.0.0";
-        port = private.searxngPort;
+        port = host.searxngPort;
         # Filled in from environmentFile when the service starts
         secret_key = "$SEARXNG_SECRET";
         # Load result images through SearXNG, so image hosts never see the
@@ -90,8 +90,8 @@ in
   # LAN and Caddy
   vpnNamespaces.vpn.portMappings = lib.mkIf useVpn [
     {
-      from = private.searxngPort;
-      to = private.searxngPort;
+      from = host.searxngPort;
+      to = host.searxngPort;
     }
   ];
 }

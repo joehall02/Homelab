@@ -217,7 +217,7 @@ added. Do it as its own commits, deployed and checked before phase 1.
 - [x] Sort `modules/*.nix`: what any NixOS machine would use goes in
   `modules/nixos/` or `modules/common/`, what only the homelab uses (the VPN
   namespace, graphics, its static address) goes in `hosts/homelab/`.
-- [ ] Restructure `private.nix` into shared values and `hosts.homelab`, update
+- [x] Restructure `private.nix` into shared values and `hosts.homelab`, update
   every module that reads it, and mirror the shape in `private.example.nix`.
   `hosts.homelab.repoDir` is `~/nixos-config`, where `deploy.sh` copies the
   repo.

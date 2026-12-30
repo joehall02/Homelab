@@ -1,11 +1,11 @@
-{ config, private, ... }:
+{ config, host, ... }:
 
 {
   services.prowlarr = {
     enable = true;
     # No openFirewall: the web UI is reached through the namespace port mapping
     settings = {
-      server.port = private.prowlarrPort;
+      server.port = host.prowlarrPort;
       log.analyticsEnabled = false;
     };
   };
@@ -20,8 +20,8 @@
     # Make the web UI reachable from outside the namespace
     portMappings = [
       {
-        from = private.prowlarrPort;
-        to = private.prowlarrPort;
+        from = host.prowlarrPort;
+        to = host.prowlarrPort;
       }
     ];
     # Let Prowlarr connect out to Sonarr/Radarr/Lidarr on the host.

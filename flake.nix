@@ -32,6 +32,7 @@
     {
       # "homelab" is the name used in --flake `deploy.sh`.
       nixosConfigurations.homelab = mkNixos {
+        name = "homelab";
         system = "x86_64-linux";
         username = "joehall";
         modules = [

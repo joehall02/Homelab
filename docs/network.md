@@ -126,8 +126,8 @@ certificate (`useACMEHost`) and does `reverse_proxy <backend>`.
 
 ```nix
 services = {
-  jellyfin = "127.0.0.1:${toString private.jellyfinPort}";   # on the host
-  prowlarr = "${vpn}:${toString private.prowlarrPort}";      # in the namespace
+  jellyfin = "127.0.0.1:${toString host.jellyfinPort}";   # on the host
+  prowlarr = "${vpn}:${toString host.prowlarrPort}";      # in the namespace
   ...
 };
 ```
@@ -219,7 +219,7 @@ in its own module:
 
 ```nix
 vpnNamespaces.vpn.portMappings = [
-  { from = private.prowlarrPort; to = private.prowlarrPort; }
+  { from = host.prowlarrPort; to = host.prowlarrPort; }
 ];
 ```
 
@@ -269,7 +269,7 @@ systemd.services.<name>.vpnConfinement = {
 
 # Only if it has a web UI that should be reachable from outside the namespace
 vpnNamespaces.vpn.portMappings = [
-  { from = private.<name>Port; to = private.<name>Port; }
+  { from = host.<name>Port; to = host.<name>Port; }
 ];
 ```
 

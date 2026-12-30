@@ -1,4 +1,4 @@
-{ lib, private, ... }:
+{ lib, host, ... }:
 
 {
   services.lidarr = {
@@ -6,7 +6,7 @@
     # Opens settings.server.port
     openFirewall = true;
     settings = {
-      server.port = private.lidarrPort;
+      server.port = host.lidarrPort;
       log.analyticsEnabled = false;
     };
   };

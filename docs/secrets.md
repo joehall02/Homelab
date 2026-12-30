@@ -100,12 +100,17 @@ sops updatekeys secrets/secrets.yaml
 
 ## `private.nix`
 
-A plain Nix attribute set, loaded once in `flake.nix` and passed to every module
-as `private`:
+A plain Nix attribute set, loaded once in `lib/mk-nixos.nix` and passed to
+every module as `private`. Values every machine shares, such as `domain`, sit at
+the top. Each machine has its own set under `hosts`, which modules also get as
+`host`:
 
 ```nix
-services.sonarr.settings.server.port = private.sonarrPort;
+services.sonarr.settings.server.port = host.sonarrPort;
 ```
+
+A module reads another machine's values through `private.hosts`, as Open WebUI
+does for the Mac mini's address: `private.hosts.macmini.ip`.
 
 It's listed in `.gitignore`, but `deploy.sh` copies it like any other file.
 `private.example.nix` is the committed template. It has every key with

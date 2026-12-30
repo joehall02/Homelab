@@ -1,4 +1,4 @@
-{ config, private, ... }:
+{ config, host, ... }:
 
 {
   # ND_* settings as KEY=value lines; only ND_PASSWORDENCRYPTIONKEY for now
@@ -12,9 +12,9 @@
     settings = {
       # The module's default of 127.0.0.1 would hide it from the LAN
       Address = "0.0.0.0";
-      Port = private.navidromePort;
+      Port = host.navidromePort;
       # Read-only is enough: the folders are world-readable, so no media group
-      MusicFolder = "${private.mediaDir}/music";
+      MusicFolder = "${host.mediaDir}/music";
     };
   };
 }

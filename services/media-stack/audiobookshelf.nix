@@ -1,4 +1,4 @@
-{ private, ... }:
+{ host, ... }:
 
 {
   services.audiobookshelf = {
@@ -6,7 +6,7 @@
     # No openFirewall: the web UI is reached through the namespace port mapping
     # The module's default of 127.0.0.1 would hide it from the port mapping
     host = "0.0.0.0";
-    port = private.audiobookshelfPort;
+    port = host.audiobookshelfPort;
   };
 
   # Join the shared media group, and make new files group-writable. It needs
@@ -24,8 +24,8 @@
   # Make the web UI reachable from outside the namespace
   vpnNamespaces.vpn.portMappings = [
     {
-      from = private.audiobookshelfPort;
-      to = private.audiobookshelfPort;
+      from = host.audiobookshelfPort;
+      to = host.audiobookshelfPort;
     }
   ];
 }

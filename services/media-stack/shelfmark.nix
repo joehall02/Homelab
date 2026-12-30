@@ -1,4 +1,4 @@
-{ config, lib, private, username, unstable, ... }:
+{ config, lib, username, unstable, host, ... }:
 
 {
   # Secret settings as KEY=value lines
@@ -13,14 +13,14 @@
     environment = {
       # The module's default of 127.0.0.1 would hide it from the port mapping
       FLASK_HOST = "0.0.0.0";
-      FLASK_PORT = private.shelfmarkPort;
+      FLASK_PORT = host.shelfmarkPort;
       # Require logging in with a Shelfmark account (the default is no login)
       AUTH_METHOD = "builtin";
-      INGEST_DIR = "${private.mediaDir}/books";
+      INGEST_DIR = "${host.mediaDir}/books";
       # Sort ebooks into <Author>/ folders, as <Title> (<Year>).<ext>
       FILE_ORGANIZATION = "organize";
       # Save audiobooks to their own folder, one <Author>/<Title>/ folder per book
-      DESTINATION_AUDIOBOOK = "${private.mediaDir}/audiobooks";
+      DESTINATION_AUDIOBOOK = "${host.mediaDir}/audiobooks";
       FILE_ORGANIZATION_AUDIOBOOK = "organize";
       # Copy instead of hardlinking (the default). A hardlink shares the data so
       # the torrent can keep seeding, but skips extracting zip/rar downloads.
@@ -29,13 +29,13 @@
       # Search Prowlarr's indexers. It shares the VPN namespace with Shelfmark,
       # so it's reached at the namespace address; PROWLARR_API_KEY is in shelfmark-env
       PROWLARR_ENABLED = "true";
-      PROWLARR_URL = "http://${config.vpnNamespaces.vpn.namespaceAddress}:${toString private.prowlarrPort}";
+      PROWLARR_URL = "http://${config.vpnNamespaces.vpn.namespaceAddress}:${toString host.prowlarrPort}";
       # Send torrents to qBittorrent, also in the namespace. It saves to
       # the shared downloads folder, which Shelfmark can read through the
       # media group. The password is entered in Shelfmark's web UI, which
       # keeps it in its own state folder
       PROWLARR_TORRENT_CLIENT = "qbittorrent";
-      QBITTORRENT_URL = "http://${config.vpnNamespaces.vpn.namespaceAddress}:${toString private.qbittorrentWebuiPort}";
+      QBITTORRENT_URL = "http://${config.vpnNamespaces.vpn.namespaceAddress}:${toString host.qbittorrentWebuiPort}";
       QBITTORRENT_USERNAME = username;
       # After copying a download into books, have qBittorrent drop the torrent
       # and its files. qBittorrent stops seeding on completion anyway
@@ -53,8 +53,8 @@
     SupplementaryGroups = [ "media" ];
     # The module's ProtectSystem=strict makes everything else read-only
     ReadWritePaths = [
-      "${private.mediaDir}/books"
-      "${private.mediaDir}/audiobooks"
+      "${host.mediaDir}/books"
+      "${host.mediaDir}/audiobooks"
     ];
     # mkForce: the module sets 0077; match the arr apps' group-writable files
     UMask = lib.mkForce "0002";
@@ -69,8 +69,8 @@
   # Make the web UI reachable from outside the namespace
   vpnNamespaces.vpn.portMappings = [
     {
-      from = private.shelfmarkPort;
-      to = private.shelfmarkPort;
+      from = host.shelfmarkPort;
+      to = host.shelfmarkPort;
     }
   ];
 }

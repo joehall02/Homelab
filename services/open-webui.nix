@@ -1,4 +1,4 @@
-{ config, private, ... }:
+{ config, private, host, ... }:
 
 let
   # SearXNG can be switched in or out of the VPN namespace (searxng.nix)
@@ -17,7 +17,7 @@ in
     enable = true;
     # The module's default of 127.0.0.1 would hide it from the LAN
     host = "0.0.0.0";
-    port = private.openWebuiPort;
+    port = host.openWebuiPort;
     openFirewall = true;
     environmentFile = config.sops.secrets.open-webui-env.path;
     environment = {
@@ -35,7 +35,7 @@ in
       WEBUI_URL = "https://open-webui.${private.domain}";
       # Models come from LM Studio on the Mac mini, not a local Ollama
       ENABLE_OLLAMA_API = "False";
-      OPENAI_API_BASE_URL = "http://${private.macMiniIp}:${toString private.lmStudioPort}/v1";
+      OPENAI_API_BASE_URL = "http://${private.hosts.macmini.ip}:${toString private.hosts.macmini.lmStudioPort}/v1";
       # Every model: show token counts, allow web search and the code
       # interpreter, and start each new chat with both switched on
       DEFAULT_MODEL_METADATA = builtins.toJSON {
@@ -62,7 +62,7 @@ in
       # Text to speech with Kokoro on the Mac (in Docker), through its
       # OpenAI-compatible API. Devices only download the finished audio
       AUDIO_TTS_ENGINE = "openai";
-      AUDIO_TTS_OPENAI_API_BASE_URL = "http://${private.macMiniIp}:${toString private.kokoroPort}/v1";
+      AUDIO_TTS_OPENAI_API_BASE_URL = "http://${private.hosts.macmini.ip}:${toString private.hosts.macmini.kokoroPort}/v1";
       AUDIO_TTS_MODEL = "kokoro";
       # Default voice; each user can pick another in Settings › Audio
       AUDIO_TTS_VOICE = "bf_emma";
@@ -97,7 +97,7 @@ in
       # Search through SearXNG
       ENABLE_WEB_SEARCH = "True";
       WEB_SEARCH_ENGINE = "searxng";
-      SEARXNG_QUERY_URL = "http://${searxngHost}:${toString private.searxngPort}/search";
+      SEARXNG_QUERY_URL = "http://${searxngHost}:${toString host.searxngPort}/search";
       # Results per search. Each is only a title, link and snippet, so more
       # gives the model more to choose from at little cost
       WEB_SEARCH_RESULT_COUNT = "6";

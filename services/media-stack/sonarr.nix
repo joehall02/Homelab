@@ -1,4 +1,4 @@
-{ lib, private, ... }:
+{ lib, host, ... }:
 
 {
   services.sonarr = {
@@ -6,7 +6,7 @@
     # Opens settings.server.port
     openFirewall = true;
     settings = {
-      server.port = private.sonarrPort;
+      server.port = host.sonarrPort;
       log.analyticsEnabled = false;
     };
   };

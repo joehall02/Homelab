@@ -1,4 +1,4 @@
-{ private, ... }:
+{ host, ... }:
 
 {
   services.immich = {
@@ -7,8 +7,8 @@
     openFirewall = true;
     # The module's default of localhost would hide it from the LAN
     host = "0.0.0.0";
-    port = private.immichPort;
-    mediaLocation = private.cameraRollDir;
+    port = host.immichPort;
+    mediaLocation = host.cameraRollDir;
     # Let Immich use the Intel iGPU (Quick Sync) for video transcoding.
     # NOTE: Also pick QSV in Administration > Settings > Video Transcoding.
     accelerationDevices = [ "/dev/dri/renderD128" ];

@@ -1,4 +1,4 @@
-{ private, ... }:
+{ host, ... }:
 
 {
   # Web UI on port 8090
@@ -18,6 +18,6 @@
     # Disk health (SMART) for the drives
     smartmon.enable = true;
     # Only the hub holding the matching private key can connect
-    environment.KEY = private.beszelHubKey;
+    environment.KEY = host.beszelHubKey;
   };
 }

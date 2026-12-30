@@ -1,9 +1,9 @@
-{ private, username, ... }:
+{ username, host, ... }:
 
 {
   services.qbittorrent = {
     enable = true;
-    webuiPort = private.qbittorrentWebuiPort;
+    webuiPort = host.qbittorrentWebuiPort;
 
     # Written to qBittorrent.conf on every start, so settings changed in the
     # web UI are lost on restart. Keep the ones that matter here.
@@ -14,7 +14,7 @@
       Network.PortForwardingEnabled = false;
 
       BitTorrent.Session = {
-        DefaultSavePath = "${private.mediaDir}/downloads";
+        DefaultSavePath = "${host.mediaDir}/downloads";
         AnonymousModeEnabled = true;
 
         # Only use the WireGuard interface (VPN-Confinement names it
@@ -38,7 +38,7 @@
 
       Preferences.WebUI = {
         Username = username;
-        Password_PBKDF2 = private.qbittorrentPasswordHash;
+        Password_PBKDF2 = host.qbittorrentPasswordHash;
       };
     };
   };
@@ -57,8 +57,8 @@
   # Make the web UI reachable from outside the namespace
   vpnNamespaces.vpn.portMappings = [
     {
-      from = private.qbittorrentWebuiPort;
-      to = private.qbittorrentWebuiPort;
+      from = host.qbittorrentWebuiPort;
+      to = host.qbittorrentWebuiPort;
     }
   ];
 }

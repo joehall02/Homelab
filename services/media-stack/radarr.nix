@@ -1,4 +1,4 @@
-{ lib, private, ... }:
+{ lib, host, ... }:
 
 {
   services.radarr = {
@@ -6,7 +6,7 @@
     # Opens settings.server.port
     openFirewall = true;
     settings = {
-      server.port = private.radarrPort;
+      server.port = host.radarrPort;
       log.analyticsEnabled = false;
     };
   };

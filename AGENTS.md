@@ -19,9 +19,10 @@ Read [`README.md`](README.md) first for an overview, and the pages it links to i
   (`config.sops.secrets.<name>.path`). Never read, print or commit decrypted
   secrets. See `docs/secrets.md`.
 - **Private, non-secret values go in `private.nix`**: ports, paths, the
-  domain, the LAN subnet. Never hard-code them. When adding a key, also add it
-  with a placeholder value to `private.example.nix`. Never commit
-  `private.nix`.
+  domain, the LAN subnet. Never hard-code them. Shared values go at the top,
+  a machine's own under `hosts.<name>`, which modules read as `host`. When
+  adding a key, also add it with a placeholder value to `private.example.nix`.
+  Never commit `private.nix`.
 - **Don't edit `hardware-configuration.nix`.** It's generated.
 - **Never change `system.stateVersion`.**
 - **Don't deploy or commit unless asked.** `./deploy.sh` rebuilds a live
