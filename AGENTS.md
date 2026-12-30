@@ -51,11 +51,11 @@ Read [`README.md`](README.md) first for an overview, and the pages it links to i
 
 | I want to… | Edit |
 | --- | --- |
-| Add or remove a service | A file in `services/`, plus its import in `configuration.nix` or `services/media-stack/default.nix` |
+| Add or remove a service | A file in `services/`, plus its import in `hosts/homelab/default.nix` or `services/media-stack/default.nix` |
 | Change a port, path or the domain | `private.nix` (and `private.example.nix` for new keys) |
 | Give a service an HTTPS name | The `services` list in `services/reverse-proxy.nix` |
 | Route a service through the VPN | Its own module ([Network › VPN namespace](docs/network.md#vpn-namespace)) |
-| Change power, boot or console settings | `modules/system.nix` |
+| Change power, boot or console settings | `hosts/homelab/system.nix` |
 | Change the user's shell, dotfiles or user programs | `home/homelab.nix` (Home Manager) |
 
 ## Adding a service: checklist

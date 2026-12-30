@@ -209,12 +209,12 @@ Anything that needs a Nix value is set by `programs.zsh` itself, such as
 Move the existing homelab config into the new layout before any new machine is
 added. Do it as its own commits, deployed and checked before phase 1.
 
-- [ ] Add `lib/mk-nixos.nix` and build `nixosConfigurations.homelab` with it. The
+- [x] Add `lib/mk-nixos.nix` and build `nixosConfigurations.homelab` with it. The
   name stays `homelab`, so `deploy.sh` needs no change.
-- [ ] Move `configuration.nix` and `hardware-configuration.nix` into
+- [x] Move `configuration.nix` and `hardware-configuration.nix` into
   `hosts/homelab/`, with `git mv`. Moving the generated file is fine; editing
   it isn't.
-- [ ] Sort `modules/*.nix`: what any NixOS machine would use goes in
+- [x] Sort `modules/*.nix`: what any NixOS machine would use goes in
   `modules/nixos/` or `modules/common/`, what only the homelab uses (the VPN
   namespace, graphics, its static address) goes in `hosts/homelab/`.
 - [ ] Restructure `private.nix` into shared values and `hosts.homelab`, update

@@ -35,7 +35,7 @@ store.
 | `&mac`     | An age key on the workstation                                            | Editing secrets          |
 | `&homelab` | Derived from the homelab's SSH host key, `/etc/ssh/ssh_host_ed25519_key` | Decrypting at activation |
 
-`modules/sops.nix` points sops-nix at that host key (`age.sshKeyPaths`), so the
+`modules/nixos/sops.nix` points sops-nix at that host key (`age.sshKeyPaths`), so the
 homelab needs no extra key file. This means **reinstalling the homelab with a
 new SSH host key** stops it decrypting until the file is re-keyed (see below).
 
@@ -43,9 +43,9 @@ new SSH host key** stops it decrypting until the file is re-keyed (see below).
 
 | Secret              | Format                                                         | Used by                                       |
 | ------------------- | -------------------------------------------------------------- | --------------------------------------------- |
-| `surfshark.conf`    | A full WireGuard `.conf` from Surfshark.                       | `modules/vpn.nix` (VPN namespace)             |
+| `surfshark.conf`    | A full WireGuard `.conf` from Surfshark.                       | `hosts/homelab/vpn.nix` (VPN namespace)             |
 | `porkbun-acme`      | `PORKBUN_API_KEY=…` and `PORKBUN_SECRET_API_KEY=…` lines       | `services/certs.nix` (Let's Encrypt via lego) |
-| `tailscale-authkey` | A single-use, tagged auth key from the Tailscale admin console | `modules/tailscale.nix`                       |
+| `tailscale-authkey` | A single-use, tagged auth key from the Tailscale admin console | `hosts/homelab/tailscale.nix`                       |
 | `navidrome-env`     | `ND_PASSWORDENCRYPTIONKEY=…`                                   | `services/media-stack/navidrome.nix`          |
 | `shelfmark-env`     | `KEY=value` lines, including `PROWLARR_API_KEY`                | `services/media-stack/shelfmark.nix`          |
 | `open-webui-env`    | `WEBUI_SECRET_KEY=…`, `OPENAI_API_KEY=…` (LM Studio token) and `AUDIO_TTS_OPENAI_API_KEY=…` (Kokoro key) | `services/open-webui.nix` |

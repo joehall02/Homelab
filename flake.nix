@@ -25,25 +25,20 @@
     };
   };
 
-  outputs = { nixpkgs, nixpkgs-unstable, sops-nix, vpn-confinement, home-manager, ... }: {
-    # "homelab" is the name used in --flake `deploy.sh`.
-    nixosConfigurations.homelab = nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
-
-      # Load private.nix once and make it available to every module
-      specialArgs = {
-        private = import ./private.nix;
+  outputs = inputs:
+    let
+      mkNixos = import ./lib/mk-nixos.nix inputs;
+    in
+    {
+      # "homelab" is the name used in --flake `deploy.sh`.
+      nixosConfigurations.homelab = mkNixos {
+        system = "x86_64-linux";
         username = "joehall";
-        # Packages from nixos-unstable
-        unstable = nixpkgs-unstable.legacyPackages.x86_64-linux;
+        modules = [
+          ./hosts/homelab
+          # Only the homelab runs services in a VPN namespace
+          inputs.vpn-confinement.nixosModules.default
+        ];
       };
-
-      modules = [
-        ./configuration.nix
-        sops-nix.nixosModules.sops
-        vpn-confinement.nixosModules.default
-        home-manager.nixosModules.home-manager
-      ];
     };
-  };
 }

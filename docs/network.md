@@ -86,7 +86,7 @@ There are two ways in:
 
 ## Tailscale
 
-`modules/tailscale.nix`.
+`hosts/homelab/tailscale.nix`.
 
 - On first boot `tailscaled-autoconnect.service` logs in with the
   `tailscale-authkey` secret: a **single-use, tagged** key from the admin
@@ -145,7 +145,7 @@ DNS record lives outside this repo.
 
 ## VPN namespace
 
-`modules/vpn.nix`, using [VPN-Confinement](https://github.com/Maroka-chan/VPN-Confinement).
+`hosts/homelab/vpn.nix`, using [VPN-Confinement](https://github.com/Maroka-chan/VPN-Confinement).
 
 Some services only ever use the VPN: qBittorrent, Prowlarr, Shelfmark,
 Audiobookshelf, FlareSolverr and SearXNG (which can be switched off it, see
@@ -229,7 +229,7 @@ A port mapping does two things:
   `192.168.15.1:<to>` in the namespace.
 - Inside the namespace, `<to>` is opened on the veth.
 
-`allowedIngress = [ private.lanSubnet ]` in `modules/vpn.nix` adds a route in the
+`allowedIngress = [ private.lanSubnet ]` in `hosts/homelab/vpn.nix` adds a route in the
 namespace back to the LAN through the bridge. Without it, replies to LAN
 clients would go out through the tunnel and never arrive.
 

@@ -28,7 +28,7 @@ From `hardware-configuration.nix`:
 
 ## Running a laptop as a server
 
-`modules/system.nix` holds the settings that make a laptop behave like a server:
+`hosts/homelab/system.nix` holds the settings that make a laptop behave like a server:
 
 - **Lid closed doesn't mean suspend.** `HandleLidSwitch*` are all set to
   `ignore`, so the machine keeps running with the lid shut, on battery or AC.
@@ -37,7 +37,8 @@ From `hardware-configuration.nix`:
 - **It recovers from crashes.** `panic=10` reboots 10 seconds after a kernel
   panic instead of hanging.
 - **The console is readable.** A large Terminus font (`ter-v32n`) is loaded
-  early in boot. Keymap is UK, locale `en_GB.UTF-8`, timezone `Europe/London`.
+  early in boot. Keymap, locale and timezone are shared by every NixOS machine
+  (`modules/nixos/locale.nix`).
 - **It has swap.** An 8 GB swap file at `/var/lib/swapfile` on the SSD, so a
   memory spike slows the machine down instead of the kernel killing a 
   process. The partition table has no swap, so `hardware-configuration.nix`
@@ -57,7 +58,7 @@ rather than full charge:
 
 ## Graphics
 
-`modules/graphics.nix` enables the Intel iGPU for hardware video transcoding:
+`hosts/homelab/graphics.nix` enables the Intel iGPU for hardware video transcoding:
 
 | Package                         | Purpose                                             |
 | ------------------------------- | --------------------------------------------------- |
@@ -79,7 +80,8 @@ so AV1 files are transcoded on the CPU.
 
 ## Networking
 
-`modules/networking.nix` sets the hostname to `homelab` and uses
-NetworkManager. Wi-Fi power saving is turned off, because it adds latency and
+`hosts/homelab/networking.nix` sets the hostname to `homelab`. NetworkManager
+is turned on for every NixOS machine in `modules/nixos/networking.nix`. Wi-Fi
+power saving is turned off, because it adds latency and
 dropouts on a machine that should always be reachable. The rest of the network
 setup is in [Network](../network.md).
