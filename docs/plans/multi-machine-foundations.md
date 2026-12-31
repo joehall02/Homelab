@@ -62,6 +62,7 @@ home/
   common.nix                 # Every user: the dotfile link helper and shared settings
   apps/                      # One module per app. A machine opts in by importing it
     zsh.nix
+    oh-my-zsh.nix            # Plugins on top of zsh.nix; the homelab lists it
     starship.nix
     fzf.nix                  # Nix options only (key bindings, fd commands), no dotfile
     zoxide.nix
@@ -198,9 +199,9 @@ in order:
 3. `hosts/<name>.zsh`, if it exists.
 
 Anything that needs a Nix value is set by `programs.zsh` itself, such as
-`sessionVariables` from `private.nix`. A machine adds what only it uses in its
-`home.nix`: the homelab keeps its Oh My Zsh plugins (`sudo`, `systemd`,
-`colored-man-pages`, `extract`) there.
+`sessionVariables` from `private.nix`. Optional shell extras are app modules
+too: the homelab lists `oh-my-zsh` (plugins `sudo`, `systemd`,
+`colored-man-pages`, `extract`), the Mac doesn't.
 
 ## Phases
 
@@ -221,16 +222,17 @@ added. Do it as its own commits, deployed and checked before phase 1.
   every module that reads it, and mirror the shape in `private.example.nix`.
   `hosts.homelab.repoDir` is `~/nixos-config`, where `deploy.sh` copies the
   repo.
-- [ ] Split `home/homelab.nix` into `home/common.nix`, `home/apps/*.nix` and
+- [x] Split `home/homelab.nix` into `home/common.nix`, `home/apps/*.nix` and
   `hosts/homelab/home.nix`. `home.stateVersion` (`26.05`) moves to
   `hosts/homelab/home.nix` unchanged, and `system.stateVersion` stays in
-  `hosts/homelab/default.nix` unchanged.
+  `hosts/homelab/default.nix` unchanged. `home/common.nix` comes with the
+  next step, since its first content is the dotfile helper.
 - [ ] Move the homelab's configs into `dotfiles/`:
 
   | In `home/homelab.nix` now | Becomes |
   | --- | --- |
   | `programs.btop.settings` | `dotfiles/btop/btop.conf` with `theme_background = false`, `proc_tree = true` and `save_config_on_exit = false`. btop fills in the rest with defaults |
-  | `programs.zsh` | `home/apps/zsh.nix`, with the shell's content in `dotfiles/zsh/`. Oh My Zsh stays in `hosts/homelab/home.nix` |
+  | `programs.zsh` | `home/apps/zsh.nix`, with the shell's content in `dotfiles/zsh/`. Oh My Zsh is its own app module, `home/apps/oh-my-zsh.nix` |
   | starship, fastfetch | App modules. No config yet; one goes in `dotfiles/` when added |
   | fzf, zoxide, eza, bat | App modules, still Nix options |
 

@@ -28,7 +28,7 @@
   # This machine's encrypted secrets
   sops.defaultSopsFile = ../../secrets/secrets.yaml;
 
-  home-manager.users.${username} = import ../../home/homelab.nix;
+  home-manager.users.${username} = import ./home.nix;
 
   # Version of the first install; never change it (see the NixOS manual)
   system.stateVersion = "26.05";

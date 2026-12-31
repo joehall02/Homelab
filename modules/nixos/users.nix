@@ -10,7 +10,7 @@
   };
 
   # Required for a zsh login shell. The shell itself is configured with Home
-  # Manager in home/homelab.nix.
+  # Manager in home/apps/zsh.nix.
   programs.zsh = {
     enable = true;
     # The ~/.zshrc from Home Manager already runs compinit; running it in
